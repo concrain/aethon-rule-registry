@@ -1,0 +1,29 @@
+# Declarative escalation rule registry.
+# Each rule is evaluated in order; first match wins.
+# Fields: pattern (regex, case-insensitive), action, retry_allowed, description
+
+rules:
+  - pattern: "credit.balance.is.too.low"
+    action: ESCALATE_FOUNDER
+    retry_allowed: false
+    description: "Credit exhausted — requires founder intervention"
+
+  - pattern: "merge.conflict"
+    action: ESCALATE_MANAGER
+    retry_allowed: false
+    description: "Merge conflict — close-and-refile candidate"
+
+  - pattern: "python.version.mismatch"
+    action: ESCALATE_MANAGER
+    retry_allowed: true
+    description: "Python version mismatch in CI — env-bump candidate"
+
+  - pattern: "unknown.event_type"
+    action: DLQ
+    retry_allowed: false
+    description: "Unknown event type — dead-letter queue, no retry"
+
+  - pattern: "schema.invalid"
+    action: DLQ
+    retry_allowed: true
+    description: "WorkerVerdict schema invalid — DLQ, increment retry counter"

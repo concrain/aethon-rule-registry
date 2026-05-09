@@ -1,0 +1,22 @@
+[workspace]
+name = "aethon-rule-registry"
+version = "0.1.0"
+description = "Declarative escalation rule registry for the MANAGER orchestration state machine."
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64", "osx-64"]
+
+[pypi-dependencies]
+pyyaml = ">=6.0"
+
+[feature.dev.pypi-dependencies]
+pytest = ">=8.0"
+ruff = ">=0.4"
+pyright = ">=1.1"
+
+[environments]
+default = { features = ["dev"], solve-group = "default" }
+
+[tasks]
+test = "pytest tests/unit -v"
+lint = "ruff check src/"
+typecheck = "pyright src/"

@@ -1,0 +1,94 @@
+# aethon-rule-registry
+
+Declarative escalation rule registry for the MANAGER orchestration state machine.
+
+---
+
+## What breaks without this?
+
+The state machine calls `transition()` with `rule_match=None` on every failure.
+Without a registry, every error is treated identically: unconditional retry.
+Non-retryable errors (credit exhausted, schema invalid) loop forever,
+exhausting API quota and burying actionable signals in noise. The registry
+breaks the loop — each error class gets a deliberate action: escalate founder,
+escalate manager, or dead-letter queue.
+
+---
+
+## How do I use it?
+
+```python
+from pathlib import Path
+from aethon_rule_registry import RuleRegistry, RuleAction
+
+# Load from the built-in rules file (or a custom path)
+registry = RuleRegistry.from_yaml(Path("rules.yml"))
+
+# Match a verdict's reason_code and details
+match = registry.match(reason_code="schema_invalid", details="field 'action' missing")
+
+if match is None:
+    # No rule matched — apply default handling
+    ...
+elif match.action == RuleAction.ESCALATE_FOUNDER:
+    # Notify founder immediately
+    ...
+elif match.action == RuleAction.ESCALATE_MANAGER:
+    # Route to MANAGER queue
+    ...
+elif match.action == RuleAction.DLQ:
+    # Dead-letter the message; retry if match.retry_allowed
+    ...
+```
+
+---
+
+## How does it work?
+
+```mermaid
+flowchart TD
+    V[WorkerVerdict\nreason_code + details] --> M[registry.match]
+    M --> |pattern loop\nfirst match wins| R{RuleMatch?}
+    R -- None --> D[default handling\nunknown error]
+    R -- ESCALATE_FOUNDER --> F[alert founder\nno retry]
+    R -- ESCALATE_MANAGER --> MGR[route to MANAGER\nretry per rule]
+    R -- DLQ --> Q[dead-letter queue\nretry per rule]
+```
+
+Matching is case-insensitive. The concatenation of `reason_code` and `details`
+is searched against each rule's regex pattern in declaration order. The first
+match wins. If no rule matches, `match()` returns `None` and the caller applies
+its own fallback.
+
+---
+
+## Error handling
+
+| Error | Cause | Result |
+|-------|-------|--------|
+| `FileNotFoundError` | YAML path does not exist | raised from `from_yaml` |
+| `yaml.YAMLError` | Malformed YAML | raised from `from_yaml` |
+| `KeyError` | Rule entry missing required field | raised during parse |
+| `ValueError` | Unknown `action` string | raised by `RuleAction(...)` |
+
+---
+
+## Configuration
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `pattern` | `str` (regex) | Case-insensitive pattern matched against `reason_code + " " + details` |
+| `action` | `ESCALATE_FOUNDER \| ESCALATE_MANAGER \| DLQ` | Action to take on match |
+| `retry_allowed` | `bool` | Whether the caller may retry after this match |
+| `description` | `str` | Human-readable summary for logs and alerts |
+
+---
+
+## References
+
+- Story: DEV-154
+- ARCH epic: ARCH-43-C
+- Schema: `src/aethon_rule_registry/models.py`
+- Built-in rules: `rules.yml`
+
+<!-- no diagram: trivial internal flow shown above -->

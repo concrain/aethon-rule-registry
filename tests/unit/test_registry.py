@@ -1,0 +1,125 @@
+"""Unit tests for RuleRegistry."""
+
+import pytest
+from pathlib import Path
+
+from aethon_rule_registry import RuleAction, RuleMatch, RuleRegistry
+from aethon_rule_registry.models import Rule
+
+RULES_YML = Path(__file__).parent.parent.parent / "rules.yml"
+
+# ---------------------------------------------------------------------------
+# Fixtures
+# ---------------------------------------------------------------------------
+
+@pytest.fixture()
+def registry() -> RuleRegistry:
+    return RuleRegistry.from_yaml(RULES_YML)
+
+
+@pytest.fixture()
+def two_rule_registry() -> RuleRegistry:
+    """Registry with two overlapping patterns — first-match-wins test."""
+    rules = [
+        Rule(
+            pattern="conflict",
+            action=RuleAction.ESCALATE_MANAGER,
+            retry_allowed=False,
+            description="First rule — should win",
+        ),
+        Rule(
+            pattern="conflict",
+            action=RuleAction.DLQ,
+            retry_allowed=True,
+            description="Second rule — should lose",
+        ),
+    ]
+    return RuleRegistry(rules)
+
+
+# ---------------------------------------------------------------------------
+# AC-1: Match by reason_code
+# ---------------------------------------------------------------------------
+
+def test_match_by_reason_code(registry: RuleRegistry) -> None:
+    """reason_code containing 'merge_conflict' matches the merge.conflict rule."""
+    result = registry.match(reason_code="merge_conflict")
+    assert result is not None
+    assert result.action == RuleAction.ESCALATE_MANAGER
+
+
+# ---------------------------------------------------------------------------
+# AC-2: Match by details
+# ---------------------------------------------------------------------------
+
+def test_match_by_details(registry: RuleRegistry) -> None:
+    """details containing credit balance text matches ESCALATE_FOUNDER rule."""
+    result = registry.match(details="Credit balance is too low")
+    assert result is not None
+    assert result.action == RuleAction.ESCALATE_FOUNDER
+
+
+# ---------------------------------------------------------------------------
+# AC-3: No match returns None
+# ---------------------------------------------------------------------------
+
+def test_no_match_returns_none(registry: RuleRegistry) -> None:
+    result = registry.match(reason_code="totally_unrelated", details="nothing here")
+    assert result is None
+
+
+# ---------------------------------------------------------------------------
+# AC-4: First-match-wins
+# ---------------------------------------------------------------------------
+
+def test_first_match_wins(two_rule_registry: RuleRegistry) -> None:
+    result = two_rule_registry.match(reason_code="conflict")
+    assert result is not None
+    assert result.description == "First rule — should win"
+    assert result.action == RuleAction.ESCALATE_MANAGER
+
+
+# ---------------------------------------------------------------------------
+# AC-5: Case-insensitive
+# ---------------------------------------------------------------------------
+
+def test_case_insensitive(registry: RuleRegistry) -> None:
+    result = registry.match(reason_code="MERGE_CONFLICT")
+    assert result is not None
+    assert result.action == RuleAction.ESCALATE_MANAGER
+
+
+# ---------------------------------------------------------------------------
+# AC-6: RuleMatch fields are correct
+# ---------------------------------------------------------------------------
+
+def test_rule_match_fields(registry: RuleRegistry) -> None:
+    result = registry.match(reason_code="schema_invalid")
+    assert result is not None
+    assert isinstance(result, RuleMatch)
+    assert result.action == RuleAction.DLQ
+    assert result.retry_allowed is True
+    assert "DLQ" in result.description or "schema" in result.description.lower()
+
+
+# ---------------------------------------------------------------------------
+# AC-7: from_yaml raises FileNotFoundError on missing file
+# ---------------------------------------------------------------------------
+
+def test_from_yaml_missing_file() -> None:
+    with pytest.raises(FileNotFoundError):
+        RuleRegistry.from_yaml("/nonexistent/path/rules.yml")
+
+
+# ---------------------------------------------------------------------------
+# AC-8: from_yaml loads real rules.yml without error
+# ---------------------------------------------------------------------------
+
+def test_from_yaml_loads_real_rules_yml() -> None:
+    reg = RuleRegistry.from_yaml(RULES_YML)
+    # Should load 5 rules without error
+    assert reg is not None
+    # Smoke-check: at least one rule matches a known pattern
+    result = reg.match(reason_code="unknown_event_type")
+    assert result is not None
+    assert result.action == RuleAction.DLQ

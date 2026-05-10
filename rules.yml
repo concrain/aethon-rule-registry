@@ -33,6 +33,11 @@ rules:
     retry_allowed: true
     description: "WorkerVerdict payload malformed — DLQ, increment retry counter"
 
+  - pattern: "cancelled"
+    action: ESCALATE_MANAGER
+    retry_allowed: false
+    description: "Worker cancelled — MANAGER re-queues or abandons based on queue state (DEV-187)"
+
   # Catch-all: any error not matched by the rules above routes to MONITOR (DEV-164).
   # MONITOR haiku fetches context and produces a MonitorAlert for MANAGER triage.
   - pattern: ".*"

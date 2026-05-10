@@ -27,3 +27,8 @@ rules:
     action: DLQ
     retry_allowed: true
     description: "WorkerVerdict schema invalid — DLQ, increment retry counter"
+
+  - pattern: "malformed.verdict"
+    action: DLQ
+    retry_allowed: true
+    description: "WorkerVerdict payload malformed — DLQ, increment retry counter"

@@ -63,9 +63,11 @@ def test_match_by_details(registry: RuleRegistry) -> None:
 # AC-3: No match returns None
 # ---------------------------------------------------------------------------
 
-def test_no_match_returns_none(registry: RuleRegistry) -> None:
+def test_no_specific_match_falls_through_to_catch_all(registry: RuleRegistry) -> None:
+    """Unrecognised error falls through to catch-all ESCALATE_MONITOR (DEV-164)."""
     result = registry.match(reason_code="totally_unrelated", details="nothing here")
-    assert result is None
+    assert result is not None
+    assert result.action == RuleAction.ESCALATE_MONITOR
 
 
 # ---------------------------------------------------------------------------
@@ -131,3 +133,27 @@ def test_malformed_verdict_rule_routes_to_dlq(registry: RuleRegistry) -> None:
     assert result is not None
     assert result.action == RuleAction.DLQ
     assert result.retry_allowed is True
+
+
+# ---------------------------------------------------------------------------
+# DEV-164: ESCALATE_MONITOR catch-all
+# ---------------------------------------------------------------------------
+
+
+def test_escalate_monitor_is_valid_rule_action() -> None:
+    """ESCALATE_MONITOR is a valid RuleAction enum value (DEV-164 AC-1)."""
+    assert RuleAction.ESCALATE_MONITOR == "ESCALATE_MONITOR"
+
+
+def test_unknown_error_routes_to_escalate_monitor(registry: RuleRegistry) -> None:
+    """Unrecognised error text matches the catch-all ESCALATE_MONITOR rule (DEV-164 AC-1)."""
+    result = registry.match(reason_code="completely_unknown_error_xyz", details="some gibberish")
+    assert result is not None
+    assert result.action == RuleAction.ESCALATE_MONITOR
+
+
+def test_known_pattern_still_wins_over_catch_all(registry: RuleRegistry) -> None:
+    """Specific rules fire before the catch-all — first-match-wins integrity (DEV-164 AC-1)."""
+    result = registry.match(reason_code="merge_conflict")
+    assert result is not None
+    assert result.action == RuleAction.ESCALATE_MANAGER  # not ESCALATE_MONITOR

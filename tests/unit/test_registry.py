@@ -117,9 +117,17 @@ def test_from_yaml_missing_file() -> None:
 
 def test_from_yaml_loads_real_rules_yml() -> None:
     reg = RuleRegistry.from_yaml(RULES_YML)
-    # Should load 5 rules without error
+    # Should load 6 rules without error
     assert reg is not None
     # Smoke-check: at least one rule matches a known pattern
     result = reg.match(reason_code="unknown_event_type")
     assert result is not None
     assert result.action == RuleAction.DLQ
+
+
+def test_malformed_verdict_rule_routes_to_dlq(registry: RuleRegistry) -> None:
+    """malformed_verdict reason_code routes to DLQ with retry_allowed=True (AC-8)."""
+    result = registry.match(reason_code="malformed_verdict")
+    assert result is not None
+    assert result.action == RuleAction.DLQ
+    assert result.retry_allowed is True

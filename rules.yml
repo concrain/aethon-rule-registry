@@ -32,3 +32,10 @@ rules:
     action: DLQ
     retry_allowed: true
     description: "WorkerVerdict payload malformed — DLQ, increment retry counter"
+
+  # Catch-all: any error not matched by the rules above routes to MONITOR (DEV-164).
+  # MONITOR haiku fetches context and produces a MonitorAlert for MANAGER triage.
+  - pattern: ".*"
+    action: ESCALATE_MONITOR
+    retry_allowed: false
+    description: "Unknown error class — escalate to MONITOR for haiku pre-triage"

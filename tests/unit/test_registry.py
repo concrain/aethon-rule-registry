@@ -1,6 +1,7 @@
 """Unit tests for RuleRegistry."""
 
 import pytest
+import yaml
 from pathlib import Path
 
 from aethon_rule_registry import RuleAction, RuleMatch, RuleRegistry
@@ -157,3 +158,43 @@ def test_known_pattern_still_wins_over_catch_all(registry: RuleRegistry) -> None
     result = registry.match(reason_code="merge_conflict")
     assert result is not None
     assert result.action == RuleAction.ESCALATE_MANAGER  # not ESCALATE_MONITOR
+
+
+# ---------------------------------------------------------------------------
+# Error-path tests for from_yaml() (HANDOFF-09 R5-02)
+# ---------------------------------------------------------------------------
+
+
+def test_from_yaml_malformed_yaml(tmp_path: Path) -> None:
+    """Malformed YAML content raises yaml.YAMLError."""
+    bad_file = tmp_path / "bad.yml"
+    bad_file.write_text("rules:\n  - pattern: [\n  unmatched bracket")
+    with pytest.raises(yaml.YAMLError):
+        RuleRegistry.from_yaml(bad_file)
+
+
+def test_from_yaml_missing_required_field(tmp_path: Path) -> None:
+    """Rule entry missing 'pattern' key raises KeyError."""
+    bad_file = tmp_path / "missing_field.yml"
+    bad_file.write_text(
+        "rules:\n"
+        "  - action: DLQ\n"
+        "    retry_allowed: false\n"
+        "    description: missing pattern field\n"
+    )
+    with pytest.raises(KeyError):
+        RuleRegistry.from_yaml(bad_file)
+
+
+def test_from_yaml_invalid_action(tmp_path: Path) -> None:
+    """Rule entry with invalid action value raises ValueError."""
+    bad_file = tmp_path / "bad_action.yml"
+    bad_file.write_text(
+        "rules:\n"
+        "  - pattern: '.*'\n"
+        "    action: NONEXISTENT\n"
+        "    retry_allowed: false\n"
+        "    description: invalid action\n"
+    )
+    with pytest.raises(ValueError):
+        RuleRegistry.from_yaml(bad_file)

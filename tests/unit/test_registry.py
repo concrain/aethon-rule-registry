@@ -227,3 +227,29 @@ def test_from_yaml_non_dict_content(tmp_path: Path) -> None:
     list_file.write_text("- item1\n- item2\n")
     with pytest.raises(ValueError, match="Expected YAML mapping"):
         RuleRegistry.from_yaml(list_file)
+
+
+# ---------------------------------------------------------------------------
+# GAP-06: match() returns None without catch-all
+# ---------------------------------------------------------------------------
+
+
+def test_match_returns_none_without_catch_all() -> None:
+    """Registry with only specific patterns returns None for non-matching input."""
+    rules = [
+        Rule(
+            pattern="merge.conflict",
+            action=RuleAction.ESCALATE_MANAGER,
+            retry_allowed=False,
+            description="Merge conflict only",
+        ),
+        Rule(
+            pattern="credit.balance",
+            action=RuleAction.ESCALATE_FOUNDER,
+            retry_allowed=False,
+            description="Credit balance only",
+        ),
+    ]
+    reg = RuleRegistry(rules)
+    result = reg.match(reason_code="totally_unrelated", details="nothing matches")
+    assert result is None

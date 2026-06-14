@@ -253,3 +253,16 @@ def test_match_returns_none_without_catch_all() -> None:
     reg = RuleRegistry(rules)
     result = reg.match(reason_code="totally_unrelated", details="nothing matches")
     assert result is None
+
+
+# ---------------------------------------------------------------------------
+# GAP-05: PEP 561 py.typed marker
+# ---------------------------------------------------------------------------
+
+
+def test_py_typed_marker_exists() -> None:
+    """py.typed marker file exists in the package directory (PEP 561)."""
+    import aethon_rule_registry
+
+    pkg_dir = Path(aethon_rule_registry.__file__).parent
+    assert (pkg_dir / "py.typed").exists()

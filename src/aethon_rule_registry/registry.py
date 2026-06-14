@@ -24,6 +24,11 @@ class RuleRegistry:
         with resolved.open() as fh:
             data = yaml.safe_load(fh)
 
+        if not isinstance(data, dict):
+            raise ValueError(
+                f"Expected YAML mapping at top level, got {type(data).__name__}"
+            )
+
         rules: list[Rule] = []
         for entry in data.get("rules", []):
             rules.append(

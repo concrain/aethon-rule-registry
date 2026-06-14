@@ -198,3 +198,32 @@ def test_from_yaml_invalid_action(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError):
         RuleRegistry.from_yaml(bad_file)
+
+
+# ---------------------------------------------------------------------------
+# GAP-04: Empty / null / non-dict YAML input
+# ---------------------------------------------------------------------------
+
+
+def test_from_yaml_empty_file(tmp_path: Path) -> None:
+    """Empty YAML file (safe_load returns None) raises ValueError."""
+    empty_file = tmp_path / "empty.yml"
+    empty_file.write_text("")
+    with pytest.raises(ValueError, match="Expected YAML mapping"):
+        RuleRegistry.from_yaml(empty_file)
+
+
+def test_from_yaml_null_content(tmp_path: Path) -> None:
+    """YAML file containing only 'null' raises ValueError."""
+    null_file = tmp_path / "null.yml"
+    null_file.write_text("null\n")
+    with pytest.raises(ValueError, match="Expected YAML mapping"):
+        RuleRegistry.from_yaml(null_file)
+
+
+def test_from_yaml_non_dict_content(tmp_path: Path) -> None:
+    """YAML file with a top-level list raises ValueError."""
+    list_file = tmp_path / "list.yml"
+    list_file.write_text("- item1\n- item2\n")
+    with pytest.raises(ValueError, match="Expected YAML mapping"):
+        RuleRegistry.from_yaml(list_file)

@@ -5,6 +5,16 @@ from .models import Rule, RuleAction, RuleMatch
 
 
 class RuleRegistry:
+    """First-match-wins escalation rule registry.
+
+    Rules are evaluated in declaration order. The first rule whose regex
+    pattern matches the concatenation of ``reason_code`` and ``details``
+    wins. If no rule matches, ``match()`` returns ``None``.
+
+    Construct directly from a list of ``Rule`` objects, or use
+    ``from_yaml()`` to load from a YAML file.
+    """
+
     def __init__(self, rules: list[Rule]) -> None:
         self._rules = rules
         self._compiled = [

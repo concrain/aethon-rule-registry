@@ -36,6 +36,9 @@ elif match.action == RuleAction.ESCALATE_FOUNDER:
 elif match.action == RuleAction.ESCALATE_MANAGER:
     # Route to MANAGER queue
     ...
+elif match.action == RuleAction.ESCALATE_MONITOR:
+    # Route to MONITOR for haiku pre-triage (DEV-164)
+    ...
 elif match.action == RuleAction.DLQ:
     # Dead-letter the message; retry if match.retry_allowed
     ...
@@ -49,9 +52,10 @@ elif match.action == RuleAction.DLQ:
 flowchart TD
     V[WorkerVerdict\nreason_code + details] --> M[registry.match]
     M --> |pattern loop\nfirst match wins| R{RuleMatch?}
-    R -- None --> D[default handling\nunknown error]
+    R -- None --> D[default handling\nno rule matched]
     R -- ESCALATE_FOUNDER --> F[alert founder\nno retry]
     R -- ESCALATE_MANAGER --> MGR[route to MANAGER\nretry per rule]
+    R -- ESCALATE_MONITOR --> MON[haiku pre-triage\nDEV-164 catch-all]
     R -- DLQ --> Q[dead-letter queue\nretry per rule]
 ```
 
@@ -78,7 +82,7 @@ its own fallback.
 | Field | Type | Description |
 |-------|------|-------------|
 | `pattern` | `str` (regex) | Case-insensitive pattern matched against `reason_code + " " + details` |
-| `action` | `ESCALATE_FOUNDER \| ESCALATE_MANAGER \| DLQ` | Action to take on match |
+| `action` | `ESCALATE_FOUNDER \| ESCALATE_MANAGER \| ESCALATE_MONITOR \| DLQ` | Action to take on match |
 | `retry_allowed` | `bool` | Whether the caller may retry after this match |
 | `description` | `str` | Human-readable summary for logs and alerts |
 

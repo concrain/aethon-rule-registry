@@ -9,7 +9,7 @@
       "source_file": "conftest.py",
       "source_location": "L1",
       "id": "conftest_py",
-      "community": 4,
+      "community": 5,
       "norm_label": "conftest.py"
     },
     {
@@ -18,7 +18,7 @@
       "source_file": "conftest.py",
       "source_location": "L1",
       "id": "rule_registry_conftest_rationale_1",
-      "community": 4,
+      "community": 5,
       "norm_label": "conftest.py \u2014 add src/ to sys.path so tests resolve the package."
     },
     {
@@ -27,7 +27,7 @@
       "source_file": "tests/__init__.py",
       "source_location": "L1",
       "id": "tests_init_py",
-      "community": 19,
+      "community": 20,
       "norm_label": "__init__.py"
     },
     {
@@ -36,7 +36,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L1",
       "id": "tests_unit_test_registry_py",
-      "community": 3,
+      "community": 4,
       "norm_label": "test_registry.py"
     },
     {
@@ -45,7 +45,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L17",
       "id": "unit_test_registry_registry",
-      "community": 3,
+      "community": 4,
       "norm_label": "registry()"
     },
     {
@@ -63,7 +63,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L45",
       "id": "unit_test_registry_test_match_by_reason_code",
-      "community": 5,
+      "community": 8,
       "norm_label": "test_match_by_reason_code()"
     },
     {
@@ -72,7 +72,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L56",
       "id": "unit_test_registry_test_match_by_details",
-      "community": 6,
+      "community": 19,
       "norm_label": "test_match_by_details()"
     },
     {
@@ -90,7 +90,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L78",
       "id": "unit_test_registry_test_first_match_wins",
-      "community": 3,
+      "community": 4,
       "norm_label": "test_first_match_wins()"
     },
     {
@@ -99,7 +99,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L89",
       "id": "unit_test_registry_test_case_insensitive",
-      "community": 3,
+      "community": 4,
       "norm_label": "test_case_insensitive()"
     },
     {
@@ -108,7 +108,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L99",
       "id": "unit_test_registry_test_rule_match_fields",
-      "community": 3,
+      "community": 4,
       "norm_label": "test_rule_match_fields()"
     },
     {
@@ -117,7 +117,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L112",
       "id": "unit_test_registry_test_from_yaml_missing_file",
-      "community": 3,
+      "community": 4,
       "norm_label": "test_from_yaml_missing_file()"
     },
     {
@@ -126,7 +126,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L121",
       "id": "unit_test_registry_test_from_yaml_loads_real_rules_yml",
-      "community": 3,
+      "community": 4,
       "norm_label": "test_from_yaml_loads_real_rules_yml()"
     },
     {
@@ -135,7 +135,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L131",
       "id": "unit_test_registry_test_malformed_verdict_rule_routes_to_dlq",
-      "community": 8,
+      "community": 10,
       "norm_label": "test_malformed_verdict_rule_routes_to_dlq()"
     },
     {
@@ -144,7 +144,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L144",
       "id": "unit_test_registry_test_escalate_monitor_is_valid_rule_action",
-      "community": 14,
+      "community": 11,
       "norm_label": "test_escalate_monitor_is_valid_rule_action()"
     },
     {
@@ -153,7 +153,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L149",
       "id": "unit_test_registry_test_unknown_error_routes_to_escalate_monitor",
-      "community": 11,
+      "community": 6,
       "norm_label": "test_unknown_error_routes_to_escalate_monitor()"
     },
     {
@@ -162,7 +162,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L156",
       "id": "unit_test_registry_test_known_pattern_still_wins_over_catch_all",
-      "community": 10,
+      "community": 13,
       "norm_label": "test_known_pattern_still_wins_over_catch_all()"
     },
     {
@@ -171,7 +171,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L168",
       "id": "unit_test_registry_test_from_yaml_malformed_yaml",
-      "community": 15,
+      "community": 14,
       "norm_label": "test_from_yaml_malformed_yaml()"
     },
     {
@@ -180,7 +180,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L176",
       "id": "unit_test_registry_test_from_yaml_missing_required_field",
-      "community": 17,
+      "community": 15,
       "norm_label": "test_from_yaml_missing_required_field()"
     },
     {
@@ -207,7 +207,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L216",
       "id": "unit_test_registry_test_from_yaml_null_content",
-      "community": 7,
+      "community": 17,
       "norm_label": "test_from_yaml_null_content()"
     },
     {
@@ -216,7 +216,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L224",
       "id": "unit_test_registry_test_from_yaml_non_dict_content",
-      "community": 13,
+      "community": 7,
       "norm_label": "test_from_yaml_non_dict_content()"
     },
     {
@@ -243,7 +243,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L1",
       "id": "unit_test_registry_rationale_1",
-      "community": 3,
+      "community": 4,
       "norm_label": "unit tests for ruleregistry."
     },
     {
@@ -261,7 +261,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L46",
       "id": "unit_test_registry_rationale_46",
-      "community": 5,
+      "community": 8,
       "norm_label": "reason_code containing 'merge_conflict' matches the merge.conflict rule."
     },
     {
@@ -270,7 +270,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L57",
       "id": "unit_test_registry_rationale_57",
-      "community": 6,
+      "community": 19,
       "norm_label": "details containing credit balance text matches escalate_founder rule."
     },
     {
@@ -288,7 +288,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L132",
       "id": "unit_test_registry_rationale_132",
-      "community": 8,
+      "community": 10,
       "norm_label": "malformed_verdict reason_code routes to dlq with retry_allowed=true (ac-8)."
     },
     {
@@ -297,7 +297,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L145",
       "id": "unit_test_registry_rationale_145",
-      "community": 14,
+      "community": 11,
       "norm_label": "escalate_monitor is a valid ruleaction enum value (dev-164 ac-1)."
     },
     {
@@ -306,7 +306,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L150",
       "id": "unit_test_registry_rationale_150",
-      "community": 11,
+      "community": 6,
       "norm_label": "unrecognised error text matches the catch-all escalate_monitor rule (dev-164 ac-"
     },
     {
@@ -315,7 +315,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L157",
       "id": "unit_test_registry_rationale_157",
-      "community": 10,
+      "community": 13,
       "norm_label": "specific rules fire before the catch-all \u2014 first-match-wins integrity (dev-164 a"
     },
     {
@@ -324,7 +324,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L169",
       "id": "unit_test_registry_rationale_169",
-      "community": 15,
+      "community": 14,
       "norm_label": "malformed yaml content raises yaml.yamlerror."
     },
     {
@@ -333,7 +333,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L177",
       "id": "unit_test_registry_rationale_177",
-      "community": 17,
+      "community": 15,
       "norm_label": "rule entry missing 'pattern' key raises keyerror."
     },
     {
@@ -360,7 +360,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L217",
       "id": "unit_test_registry_rationale_217",
-      "community": 7,
+      "community": 17,
       "norm_label": "yaml file containing only 'null' raises valueerror."
     },
     {
@@ -369,7 +369,7 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L225",
       "id": "unit_test_registry_rationale_225",
-      "community": 13,
+      "community": 7,
       "norm_label": "yaml file with a top-level list raises valueerror."
     },
     {
@@ -396,7 +396,7 @@
       "source_file": "tests/unit/__init__.py",
       "source_location": "L1",
       "id": "tests_unit_init_py",
-      "community": 20,
+      "community": 21,
       "norm_label": "__init__.py"
     },
     {
@@ -405,16 +405,16 @@
       "source_file": "src/aethon_rule_registry/models.py",
       "source_location": "L1",
       "id": "src_aethon_rule_registry_models_py",
-      "community": 0,
+      "community": 2,
       "norm_label": "models.py"
     },
     {
       "label": "RuleAction",
       "file_type": "code",
       "source_file": "src/aethon_rule_registry/models.py",
-      "source_location": "L5",
+      "source_location": "L7",
       "id": "aethon_rule_registry_models_ruleaction",
-      "community": 0,
+      "community": 2,
       "norm_label": "ruleaction"
     },
     {
@@ -423,7 +423,7 @@
       "source_file": "",
       "source_location": "",
       "id": "str",
-      "community": 0,
+      "community": 2,
       "norm_label": "str"
     },
     {
@@ -432,14 +432,14 @@
       "source_file": "",
       "source_location": "",
       "id": "enum",
-      "community": 0,
+      "community": 2,
       "norm_label": "enum"
     },
     {
       "label": "Rule",
       "file_type": "code",
       "source_file": "src/aethon_rule_registry/models.py",
-      "source_location": "L13",
+      "source_location": "L24",
       "id": "aethon_rule_registry_models_rule",
       "community": 0,
       "norm_label": "rule"
@@ -448,10 +448,46 @@
       "label": "RuleMatch",
       "file_type": "code",
       "source_file": "src/aethon_rule_registry/models.py",
-      "source_location": "L21",
+      "source_location": "L41",
       "id": "aethon_rule_registry_models_rulematch",
       "community": 0,
       "norm_label": "rulematch"
+    },
+    {
+      "label": "Data models for the rule registry.",
+      "file_type": "rationale",
+      "source_file": "src/aethon_rule_registry/models.py",
+      "source_location": "L1",
+      "id": "aethon_rule_registry_models_rationale_1",
+      "community": 2,
+      "norm_label": "data models for the rule registry."
+    },
+    {
+      "label": "Actions the orchestrator can take when a rule matches an error.      Members:",
+      "file_type": "rationale",
+      "source_file": "src/aethon_rule_registry/models.py",
+      "source_location": "L8",
+      "id": "aethon_rule_registry_models_rationale_8",
+      "community": 2,
+      "norm_label": "actions the orchestrator can take when a rule matches an error.      members:"
+    },
+    {
+      "label": "A single escalation rule: regex pattern mapped to an action.      Attributes:",
+      "file_type": "rationale",
+      "source_file": "src/aethon_rule_registry/models.py",
+      "source_location": "L25",
+      "id": "aethon_rule_registry_models_rationale_25",
+      "community": 0,
+      "norm_label": "a single escalation rule: regex pattern mapped to an action.      attributes:"
+    },
+    {
+      "label": "Result returned by ``RuleRegistry.match()`` when a rule fires.      Attributes:",
+      "file_type": "rationale",
+      "source_file": "src/aethon_rule_registry/models.py",
+      "source_location": "L42",
+      "id": "aethon_rule_registry_models_rationale_42",
+      "community": 0,
+      "norm_label": "result returned by ``ruleregistry.match()`` when a rule fires.      attributes:"
     },
     {
       "label": "registry.py",
@@ -459,7 +495,7 @@
       "source_file": "src/aethon_rule_registry/registry.py",
       "source_location": "L1",
       "id": "src_aethon_rule_registry_registry_py",
-      "community": 0,
+      "community": 2,
       "norm_label": "registry.py"
     },
     {
@@ -475,7 +511,7 @@
       "label": ".__init__()",
       "file_type": "code",
       "source_file": "src/aethon_rule_registry/registry.py",
-      "source_location": "L8",
+      "source_location": "L18",
       "id": "aethon_rule_registry_registry_ruleregistry_init",
       "community": 0,
       "norm_label": ".__init__()"
@@ -484,35 +520,44 @@
       "label": "from_yaml()",
       "file_type": "code",
       "source_file": "src/aethon_rule_registry/registry.py",
-      "source_location": "L15",
+      "source_location": "L25",
       "id": "aethon_rule_registry_registry_from_yaml",
-      "community": 0,
+      "community": 2,
       "norm_label": "from_yaml()"
     },
     {
       "label": ".match()",
       "file_type": "code",
       "source_file": "src/aethon_rule_registry/registry.py",
-      "source_location": "L44",
+      "source_location": "L54",
       "id": "aethon_rule_registry_registry_ruleregistry_match",
       "community": 0,
       "norm_label": ".match()"
     },
     {
+      "label": "First-match-wins escalation rule registry.      Rules are evaluated in declarati",
+      "file_type": "rationale",
+      "source_file": "src/aethon_rule_registry/registry.py",
+      "source_location": "L8",
+      "id": "aethon_rule_registry_registry_rationale_8",
+      "community": 0,
+      "norm_label": "first-match-wins escalation rule registry.      rules are evaluated in declarati"
+    },
+    {
       "label": "Load rules from a YAML file.          Raises FileNotFoundError or yaml.YAMLError",
       "file_type": "rationale",
       "source_file": "src/aethon_rule_registry/registry.py",
-      "source_location": "L16",
-      "id": "aethon_rule_registry_registry_rationale_16",
-      "community": 21,
+      "source_location": "L26",
+      "id": "aethon_rule_registry_registry_rationale_26",
+      "community": 22,
       "norm_label": "load rules from a yaml file.          raises filenotfounderror or yaml.yamlerror"
     },
     {
       "label": "Return first matching RuleMatch, or None if no rule matches.          Matches ag",
       "file_type": "rationale",
       "source_file": "src/aethon_rule_registry/registry.py",
-      "source_location": "L45",
-      "id": "aethon_rule_registry_registry_rationale_45",
+      "source_location": "L55",
+      "id": "aethon_rule_registry_registry_rationale_55",
       "community": 0,
       "norm_label": "return first matching rulematch, or none if no rule matches.          matches ag"
     },
@@ -522,7 +567,7 @@
       "source_file": "src/aethon_rule_registry/__init__.py",
       "source_location": "L1",
       "id": "src_aethon_rule_registry_init_py",
-      "community": 0,
+      "community": 2,
       "norm_label": "__init__.py"
     },
     {
@@ -531,7 +576,7 @@
       "source_file": "src/aethon_rule_registry/__init__.py",
       "source_location": "L1",
       "id": "aethon_rule_registry_init_rationale_1",
-      "community": 0,
+      "community": 2,
       "norm_label": "aethon-rule-registry \u2014 declarative escalation rule registry."
     },
     {
@@ -639,7 +684,7 @@
       "source_file": "README.md",
       "source_location": "L1",
       "id": "readme_md",
-      "community": 2,
+      "community": 3,
       "norm_label": "readme.md"
     },
     {
@@ -648,7 +693,7 @@
       "source_file": "README.md",
       "source_location": "L1",
       "id": "rule_registry_readme_aethon_rule_registry",
-      "community": 2,
+      "community": 3,
       "norm_label": "aethon-rule-registry"
     },
     {
@@ -657,7 +702,7 @@
       "source_file": "README.md",
       "source_location": "L7",
       "id": "rule_registry_readme_what_breaks_without_this",
-      "community": 2,
+      "community": 3,
       "norm_label": "what breaks without this?"
     },
     {
@@ -666,7 +711,7 @@
       "source_file": "README.md",
       "source_location": "L18",
       "id": "rule_registry_readme_how_do_i_use_it",
-      "community": 2,
+      "community": 3,
       "norm_label": "how do i use it?"
     },
     {
@@ -675,7 +720,7 @@
       "source_file": "README.md",
       "source_location": "L20",
       "id": "rule_registry_readme_codeblock_1",
-      "community": 2,
+      "community": 3,
       "norm_label": "code:python (from pathlib import path)"
     },
     {
@@ -684,7 +729,7 @@
       "source_file": "README.md",
       "source_location": "L49",
       "id": "rule_registry_readme_how_does_it_work",
-      "community": 2,
+      "community": 3,
       "norm_label": "how does it work?"
     },
     {
@@ -693,7 +738,7 @@
       "source_file": "README.md",
       "source_location": "L51",
       "id": "rule_registry_readme_codeblock_2",
-      "community": 2,
+      "community": 3,
       "norm_label": "code:mermaid (flowchart td)"
     },
     {
@@ -702,7 +747,7 @@
       "source_file": "README.md",
       "source_location": "L69",
       "id": "rule_registry_readme_error_handling",
-      "community": 2,
+      "community": 3,
       "norm_label": "error handling"
     },
     {
@@ -711,7 +756,7 @@
       "source_file": "README.md",
       "source_location": "L80",
       "id": "rule_registry_readme_configuration",
-      "community": 2,
+      "community": 3,
       "norm_label": "configuration"
     },
     {
@@ -720,8 +765,26 @@
       "source_file": "README.md",
       "source_location": "L91",
       "id": "rule_registry_readme_references",
-      "community": 2,
+      "community": 3,
       "norm_label": "references"
+    },
+    {
+      "label": "Load rules from a YAML file.          Raises FileNotFoundError or yaml.YAMLError",
+      "file_type": "rationale",
+      "source_file": "src/aethon_rule_registry/registry.py",
+      "source_location": "L16",
+      "community": 23,
+      "norm_label": "load rules from a yaml file.          raises filenotfounderror or yaml.yamlerror",
+      "id": "aethon_rule_registry_registry_rationale_16"
+    },
+    {
+      "label": "Return first matching RuleMatch, or None if no rule matches.          Matches ag",
+      "file_type": "rationale",
+      "source_file": "src/aethon_rule_registry/registry.py",
+      "source_location": "L45",
+      "community": 0,
+      "norm_label": "return first matching rulematch, or none if no rule matches.          matches ag",
+      "id": "aethon_rule_registry_registry_rationale_45"
     }
   ],
   "links": [
@@ -731,9 +794,9 @@
       "source_file": "conftest.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_conftest_rationale_1",
-      "target": "conftest_py",
-      "confidence_score": 1.0
+      "target": "conftest_py"
     },
     {
       "relation": "contains",
@@ -741,9 +804,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_registry",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_registry"
     },
     {
       "relation": "contains",
@@ -751,9 +814,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_two_rule_registry",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_two_rule_registry"
     },
     {
       "relation": "contains",
@@ -761,9 +824,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L45",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_match_by_reason_code",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_match_by_reason_code"
     },
     {
       "relation": "contains",
@@ -771,9 +834,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_match_by_details",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_match_by_details"
     },
     {
       "relation": "contains",
@@ -781,9 +844,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L67",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_no_specific_match_falls_through_to_catch_all",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_no_specific_match_falls_through_to_catch_all"
     },
     {
       "relation": "contains",
@@ -791,9 +854,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L78",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_first_match_wins",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_first_match_wins"
     },
     {
       "relation": "contains",
@@ -801,9 +864,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L89",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_case_insensitive",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_case_insensitive"
     },
     {
       "relation": "contains",
@@ -811,9 +874,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L99",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_rule_match_fields",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_rule_match_fields"
     },
     {
       "relation": "contains",
@@ -821,9 +884,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L112",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_from_yaml_missing_file",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_from_yaml_missing_file"
     },
     {
       "relation": "contains",
@@ -831,9 +894,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L121",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_from_yaml_loads_real_rules_yml",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_from_yaml_loads_real_rules_yml"
     },
     {
       "relation": "contains",
@@ -841,9 +904,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L131",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_malformed_verdict_rule_routes_to_dlq",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_malformed_verdict_rule_routes_to_dlq"
     },
     {
       "relation": "contains",
@@ -851,9 +914,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L144",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_escalate_monitor_is_valid_rule_action",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_escalate_monitor_is_valid_rule_action"
     },
     {
       "relation": "contains",
@@ -861,9 +924,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L149",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_unknown_error_routes_to_escalate_monitor",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_unknown_error_routes_to_escalate_monitor"
     },
     {
       "relation": "contains",
@@ -871,9 +934,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L156",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_known_pattern_still_wins_over_catch_all",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_known_pattern_still_wins_over_catch_all"
     },
     {
       "relation": "contains",
@@ -881,9 +944,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L168",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_from_yaml_malformed_yaml",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_from_yaml_malformed_yaml"
     },
     {
       "relation": "contains",
@@ -891,9 +954,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L176",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_from_yaml_missing_required_field",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_from_yaml_missing_required_field"
     },
     {
       "relation": "contains",
@@ -901,9 +964,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L189",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_from_yaml_invalid_action",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_from_yaml_invalid_action"
     },
     {
       "relation": "contains",
@@ -911,9 +974,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L208",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_from_yaml_empty_file",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_from_yaml_empty_file"
     },
     {
       "relation": "contains",
@@ -921,9 +984,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L216",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_from_yaml_null_content",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_from_yaml_null_content"
     },
     {
       "relation": "contains",
@@ -931,9 +994,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L224",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_from_yaml_non_dict_content",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_from_yaml_non_dict_content"
     },
     {
       "relation": "contains",
@@ -941,9 +1004,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L237",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_match_returns_none_without_catch_all",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_match_returns_none_without_catch_all"
     },
     {
       "relation": "contains",
@@ -951,9 +1014,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L263",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_registry_py",
-      "target": "unit_test_registry_test_py_typed_marker_exists",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_py_typed_marker_exists"
     },
     {
       "relation": "rationale_for",
@@ -961,9 +1024,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_1",
-      "target": "tests_unit_test_registry_py",
-      "confidence_score": 1.0
+      "target": "tests_unit_test_registry_py"
     },
     {
       "relation": "rationale_for",
@@ -971,9 +1034,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_23",
-      "target": "unit_test_registry_two_rule_registry",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_two_rule_registry"
     },
     {
       "relation": "calls",
@@ -1003,9 +1066,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L46",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_46",
-      "target": "unit_test_registry_test_match_by_reason_code",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_match_by_reason_code"
     },
     {
       "relation": "rationale_for",
@@ -1013,9 +1076,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L57",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_57",
-      "target": "unit_test_registry_test_match_by_details",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_match_by_details"
     },
     {
       "relation": "rationale_for",
@@ -1023,9 +1086,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L68",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_68",
-      "target": "unit_test_registry_test_no_specific_match_falls_through_to_catch_all",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_no_specific_match_falls_through_to_catch_all"
     },
     {
       "relation": "rationale_for",
@@ -1033,9 +1096,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L132",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_132",
-      "target": "unit_test_registry_test_malformed_verdict_rule_routes_to_dlq",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_malformed_verdict_rule_routes_to_dlq"
     },
     {
       "relation": "rationale_for",
@@ -1043,9 +1106,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L145",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_145",
-      "target": "unit_test_registry_test_escalate_monitor_is_valid_rule_action",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_escalate_monitor_is_valid_rule_action"
     },
     {
       "relation": "rationale_for",
@@ -1053,9 +1116,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L150",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_150",
-      "target": "unit_test_registry_test_unknown_error_routes_to_escalate_monitor",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_unknown_error_routes_to_escalate_monitor"
     },
     {
       "relation": "rationale_for",
@@ -1063,9 +1126,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L157",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_157",
-      "target": "unit_test_registry_test_known_pattern_still_wins_over_catch_all",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_known_pattern_still_wins_over_catch_all"
     },
     {
       "relation": "rationale_for",
@@ -1073,9 +1136,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L169",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_169",
-      "target": "unit_test_registry_test_from_yaml_malformed_yaml",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_from_yaml_malformed_yaml"
     },
     {
       "relation": "rationale_for",
@@ -1083,9 +1146,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L177",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_177",
-      "target": "unit_test_registry_test_from_yaml_missing_required_field",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_from_yaml_missing_required_field"
     },
     {
       "relation": "rationale_for",
@@ -1093,9 +1156,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L190",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_190",
-      "target": "unit_test_registry_test_from_yaml_invalid_action",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_from_yaml_invalid_action"
     },
     {
       "relation": "rationale_for",
@@ -1103,9 +1166,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L209",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_209",
-      "target": "unit_test_registry_test_from_yaml_empty_file",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_from_yaml_empty_file"
     },
     {
       "relation": "rationale_for",
@@ -1113,9 +1176,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L217",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_217",
-      "target": "unit_test_registry_test_from_yaml_null_content",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_from_yaml_null_content"
     },
     {
       "relation": "rationale_for",
@@ -1123,9 +1186,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L225",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_225",
-      "target": "unit_test_registry_test_from_yaml_non_dict_content",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_from_yaml_non_dict_content"
     },
     {
       "relation": "rationale_for",
@@ -1133,9 +1196,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L238",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_238",
-      "target": "unit_test_registry_test_match_returns_none_without_catch_all",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_match_returns_none_without_catch_all"
     },
     {
       "relation": "calls",
@@ -1165,9 +1228,9 @@
       "source_file": "tests/unit/test_registry.py",
       "source_location": "L264",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_registry_rationale_264",
-      "target": "unit_test_registry_test_py_typed_marker_exists",
-      "confidence_score": 1.0
+      "target": "unit_test_registry_test_py_typed_marker_exists"
     },
     {
       "relation": "imports_from",
@@ -1176,9 +1239,9 @@
       "source_file": "src/aethon_rule_registry/models.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_aethon_rule_registry_models_py",
-      "target": "enum",
-      "confidence_score": 1.0
+      "target": "enum"
     },
     {
       "relation": "contains",
@@ -1186,9 +1249,9 @@
       "source_file": "src/aethon_rule_registry/models.py",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_aethon_rule_registry_models_py",
-      "target": "aethon_rule_registry_models_ruleaction",
-      "confidence_score": 1.0
+      "target": "aethon_rule_registry_models_ruleaction"
     },
     {
       "relation": "contains",
@@ -1196,9 +1259,9 @@
       "source_file": "src/aethon_rule_registry/models.py",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_aethon_rule_registry_models_py",
-      "target": "aethon_rule_registry_models_rule",
-      "confidence_score": 1.0
+      "target": "aethon_rule_registry_models_rule"
     },
     {
       "relation": "contains",
@@ -1206,8 +1269,18 @@
       "source_file": "src/aethon_rule_registry/models.py",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_aethon_rule_registry_models_py",
-      "target": "aethon_rule_registry_models_rulematch",
+      "target": "aethon_rule_registry_models_rulematch"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon_rule_registry/models.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "aethon_rule_registry_models_rationale_1",
+      "target": "src_aethon_rule_registry_models_py",
       "confidence_score": 1.0
     },
     {
@@ -1217,9 +1290,9 @@
       "source_file": "src/aethon_rule_registry/registry.py",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_aethon_rule_registry_registry_py",
-      "target": "src_aethon_rule_registry_models_py",
-      "confidence_score": 1.0
+      "target": "src_aethon_rule_registry_models_py"
     },
     {
       "relation": "imports_from",
@@ -1228,9 +1301,9 @@
       "source_file": "src/aethon_rule_registry/__init__.py",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_aethon_rule_registry_init_py",
-      "target": "src_aethon_rule_registry_models_py",
-      "confidence_score": 1.0
+      "target": "src_aethon_rule_registry_models_py"
     },
     {
       "relation": "inherits",
@@ -1238,9 +1311,9 @@
       "source_file": "src/aethon_rule_registry/models.py",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_rule_registry_models_ruleaction",
-      "target": "str",
-      "confidence_score": 1.0
+      "target": "str"
     },
     {
       "relation": "inherits",
@@ -1248,8 +1321,18 @@
       "source_file": "src/aethon_rule_registry/models.py",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_rule_registry_models_ruleaction",
-      "target": "enum",
+      "target": "enum"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon_rule_registry/models.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "aethon_rule_registry_models_rationale_8",
+      "target": "aethon_rule_registry_models_ruleaction",
       "confidence_score": 1.0
     },
     {
@@ -1258,9 +1341,9 @@
       "source_file": "src/aethon_rule_registry/registry.py",
       "source_location": "L4",
       "weight": 0.8,
+      "confidence_score": 0.5,
       "source": "aethon_rule_registry_registry_ruleregistry",
-      "target": "aethon_rule_registry_models_ruleaction",
-      "confidence_score": 0.5
+      "target": "aethon_rule_registry_models_ruleaction"
     },
     {
       "relation": "calls",
@@ -1274,14 +1357,24 @@
       "target": "aethon_rule_registry_models_ruleaction"
     },
     {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon_rule_registry/models.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "aethon_rule_registry_models_rationale_25",
+      "target": "aethon_rule_registry_models_rule",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "uses",
       "confidence": "INFERRED",
       "source_file": "src/aethon_rule_registry/registry.py",
       "source_location": "L4",
       "weight": 0.8,
+      "confidence_score": 0.5,
       "source": "aethon_rule_registry_registry_ruleregistry",
-      "target": "aethon_rule_registry_models_rule",
-      "confidence_score": 0.5
+      "target": "aethon_rule_registry_models_rule"
     },
     {
       "relation": "calls",
@@ -1295,14 +1388,24 @@
       "target": "aethon_rule_registry_models_rule"
     },
     {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon_rule_registry/models.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "aethon_rule_registry_models_rationale_42",
+      "target": "aethon_rule_registry_models_rulematch",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "uses",
       "confidence": "INFERRED",
       "source_file": "src/aethon_rule_registry/registry.py",
       "source_location": "L4",
       "weight": 0.8,
+      "confidence_score": 0.5,
       "source": "aethon_rule_registry_registry_ruleregistry",
-      "target": "aethon_rule_registry_models_rulematch",
-      "confidence_score": 0.5
+      "target": "aethon_rule_registry_models_rulematch"
     },
     {
       "relation": "calls",
@@ -1321,9 +1424,9 @@
       "source_file": "src/aethon_rule_registry/registry.py",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_aethon_rule_registry_registry_py",
-      "target": "aethon_rule_registry_registry_ruleregistry",
-      "confidence_score": 1.0
+      "target": "aethon_rule_registry_registry_ruleregistry"
     },
     {
       "relation": "contains",
@@ -1331,9 +1434,9 @@
       "source_file": "src/aethon_rule_registry/registry.py",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_aethon_rule_registry_registry_py",
-      "target": "aethon_rule_registry_registry_from_yaml",
-      "confidence_score": 1.0
+      "target": "aethon_rule_registry_registry_from_yaml"
     },
     {
       "relation": "imports_from",
@@ -1342,9 +1445,9 @@
       "source_file": "src/aethon_rule_registry/__init__.py",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_aethon_rule_registry_init_py",
-      "target": "src_aethon_rule_registry_registry_py",
-      "confidence_score": 1.0
+      "target": "src_aethon_rule_registry_registry_py"
     },
     {
       "relation": "method",
@@ -1352,9 +1455,9 @@
       "source_file": "src/aethon_rule_registry/registry.py",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_rule_registry_registry_ruleregistry",
-      "target": "aethon_rule_registry_registry_ruleregistry_init",
-      "confidence_score": 1.0
+      "target": "aethon_rule_registry_registry_ruleregistry_init"
     },
     {
       "relation": "method",
@@ -1362,7 +1465,27 @@
       "source_file": "src/aethon_rule_registry/registry.py",
       "source_location": "L44",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_rule_registry_registry_ruleregistry",
+      "target": "aethon_rule_registry_registry_ruleregistry_match"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon_rule_registry/registry.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "aethon_rule_registry_registry_rationale_8",
+      "target": "aethon_rule_registry_registry_ruleregistry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "src/aethon_rule_registry/registry.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "source": "aethon_rule_registry_registry_rationale_55",
       "target": "aethon_rule_registry_registry_ruleregistry_match",
       "confidence_score": 1.0
     },
@@ -1372,9 +1495,9 @@
       "source_file": "src/aethon_rule_registry/registry.py",
       "source_location": "L45",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_rule_registry_registry_rationale_45",
-      "target": "aethon_rule_registry_registry_ruleregistry_match",
-      "confidence_score": 1.0
+      "target": "aethon_rule_registry_registry_ruleregistry_match"
     },
     {
       "relation": "rationale_for",
@@ -1382,9 +1505,9 @@
       "source_file": "src/aethon_rule_registry/__init__.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_rule_registry_init_rationale_1",
-      "target": "src_aethon_rule_registry_init_py",
-      "confidence_score": 1.0
+      "target": "src_aethon_rule_registry_init_py"
     },
     {
       "relation": "contains",
@@ -1392,9 +1515,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "changelog_md",
-      "target": "rule_registry_changelog_changelog",
-      "confidence_score": 1.0
+      "target": "rule_registry_changelog_changelog"
     },
     {
       "relation": "contains",
@@ -1402,9 +1525,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_changelog_changelog",
-      "target": "rule_registry_changelog_0_3_0_2026_05_10",
-      "confidence_score": 1.0
+      "target": "rule_registry_changelog_0_3_0_2026_05_10"
     },
     {
       "relation": "contains",
@@ -1412,9 +1535,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_changelog_changelog",
-      "target": "rule_registry_changelog_0_2_0_2026_05_10",
-      "confidence_score": 1.0
+      "target": "rule_registry_changelog_0_2_0_2026_05_10"
     },
     {
       "relation": "contains",
@@ -1422,9 +1545,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_changelog_changelog",
-      "target": "rule_registry_changelog_0_1_1_2026_05_09",
-      "confidence_score": 1.0
+      "target": "rule_registry_changelog_0_1_1_2026_05_09"
     },
     {
       "relation": "contains",
@@ -1432,9 +1555,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_changelog_changelog",
-      "target": "rule_registry_changelog_0_1_0_2026_05_09",
-      "confidence_score": 1.0
+      "target": "rule_registry_changelog_0_1_0_2026_05_09"
     },
     {
       "relation": "contains",
@@ -1442,9 +1565,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_changelog_0_3_0_2026_05_10",
-      "target": "rule_registry_changelog_added",
-      "confidence_score": 1.0
+      "target": "rule_registry_changelog_added"
     },
     {
       "relation": "contains",
@@ -1452,9 +1575,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_changelog_0_2_0_2026_05_10",
-      "target": "rule_registry_changelog_added_14",
-      "confidence_score": 1.0
+      "target": "rule_registry_changelog_added_14"
     },
     {
       "relation": "contains",
@@ -1462,9 +1585,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_changelog_0_1_1_2026_05_09",
-      "target": "rule_registry_changelog_added_20",
-      "confidence_score": 1.0
+      "target": "rule_registry_changelog_added_20"
     },
     {
       "relation": "contains",
@@ -1472,9 +1595,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_changelog_0_1_1_2026_05_09",
-      "target": "rule_registry_changelog_fixed",
-      "confidence_score": 1.0
+      "target": "rule_registry_changelog_fixed"
     },
     {
       "relation": "contains",
@@ -1482,9 +1605,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_changelog_0_1_0_2026_05_09",
-      "target": "rule_registry_changelog_added_28",
-      "confidence_score": 1.0
+      "target": "rule_registry_changelog_added_28"
     },
     {
       "relation": "contains",
@@ -1492,9 +1615,9 @@
       "source_file": "README.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme_md",
-      "target": "rule_registry_readme_aethon_rule_registry",
-      "confidence_score": 1.0
+      "target": "rule_registry_readme_aethon_rule_registry"
     },
     {
       "relation": "contains",
@@ -1502,9 +1625,9 @@
       "source_file": "README.md",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_readme_aethon_rule_registry",
-      "target": "rule_registry_readme_what_breaks_without_this",
-      "confidence_score": 1.0
+      "target": "rule_registry_readme_what_breaks_without_this"
     },
     {
       "relation": "contains",
@@ -1512,9 +1635,9 @@
       "source_file": "README.md",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_readme_aethon_rule_registry",
-      "target": "rule_registry_readme_how_do_i_use_it",
-      "confidence_score": 1.0
+      "target": "rule_registry_readme_how_do_i_use_it"
     },
     {
       "relation": "contains",
@@ -1522,9 +1645,9 @@
       "source_file": "README.md",
       "source_location": "L49",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_readme_aethon_rule_registry",
-      "target": "rule_registry_readme_how_does_it_work",
-      "confidence_score": 1.0
+      "target": "rule_registry_readme_how_does_it_work"
     },
     {
       "relation": "contains",
@@ -1532,9 +1655,9 @@
       "source_file": "README.md",
       "source_location": "L69",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_readme_aethon_rule_registry",
-      "target": "rule_registry_readme_error_handling",
-      "confidence_score": 1.0
+      "target": "rule_registry_readme_error_handling"
     },
     {
       "relation": "contains",
@@ -1542,9 +1665,9 @@
       "source_file": "README.md",
       "source_location": "L80",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_readme_aethon_rule_registry",
-      "target": "rule_registry_readme_configuration",
-      "confidence_score": 1.0
+      "target": "rule_registry_readme_configuration"
     },
     {
       "relation": "contains",
@@ -1552,9 +1675,9 @@
       "source_file": "README.md",
       "source_location": "L91",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_readme_aethon_rule_registry",
-      "target": "rule_registry_readme_references",
-      "confidence_score": 1.0
+      "target": "rule_registry_readme_references"
     },
     {
       "relation": "contains",
@@ -1562,9 +1685,9 @@
       "source_file": "README.md",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_readme_how_do_i_use_it",
-      "target": "rule_registry_readme_codeblock_1",
-      "confidence_score": 1.0
+      "target": "rule_registry_readme_codeblock_1"
     },
     {
       "relation": "contains",
@@ -1572,11 +1695,11 @@
       "source_file": "README.md",
       "source_location": "L51",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rule_registry_readme_how_does_it_work",
-      "target": "rule_registry_readme_codeblock_2",
-      "confidence_score": 1.0
+      "target": "rule_registry_readme_codeblock_2"
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "124ec14fcb898aed3981da0b2e3375316f7ed931"
+  "built_at_commit": "a6e7bb74de54b534186ac811202f3dcf2d478ca3"
 }

@@ -82,11 +82,11 @@ Nodes (9): aethon-rule-registry, code:python (from pathlib import Path), code:me
 
 ### Community 4 - "Community 4"
 Cohesion: 0.33
-Nodes (5): Specific rules fire before the catch-all — first-match-wins integrity (DEV-164 A, registry(), test_case_insensitive(), test_from_yaml_missing_file(), test_known_pattern_still_wins_over_catch_all()
+Nodes (5): Rule entry with invalid action value raises ValueError., test_first_match_wins(), test_from_yaml_invalid_action(), test_from_yaml_loads_real_rules_yml(), test_rule_match_fields()
 
 ### Community 5 - "Community 5"
 Cohesion: 0.4
-Nodes (4): Unit tests for RuleRegistry., test_first_match_wins(), test_from_yaml_loads_real_rules_yml(), test_rule_match_fields()
+Nodes (4): Unit tests for RuleRegistry., registry(), test_case_insensitive(), test_from_yaml_missing_file()
 
 ## Knowledge Gaps
 - **35 isolated node(s):** `Registry with two overlapping patterns — first-match-wins test.`, `reason_code containing 'merge_conflict' matches the merge.conflict rule.`, `details containing credit balance text matches ESCALATE_FOUNDER rule.`, `Unrecognised error falls through to catch-all ESCALATE_MONITOR (DEV-164).`, `malformed_verdict reason_code routes to DLQ with retry_allowed=True (AC-8).` (+30 more)

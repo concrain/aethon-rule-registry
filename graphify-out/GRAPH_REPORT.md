@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dd7893f9`
+- Built from commit: `34d527e3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -82,11 +82,11 @@ Nodes (9): aethon-rule-registry, code:python (from pathlib import Path), code:me
 
 ### Community 4 - "Community 4"
 Cohesion: 0.33
-Nodes (5): Rule entry with invalid action value raises ValueError., test_first_match_wins(), test_from_yaml_invalid_action(), test_from_yaml_loads_real_rules_yml(), test_rule_match_fields()
+Nodes (5): Unit tests for RuleRegistry., Malformed YAML content raises yaml.YAMLError., test_case_insensitive(), test_from_yaml_malformed_yaml(), test_rule_match_fields()
 
 ### Community 5 - "Community 5"
 Cohesion: 0.4
-Nodes (4): Unit tests for RuleRegistry., registry(), test_case_insensitive(), test_from_yaml_missing_file()
+Nodes (4): registry(), test_first_match_wins(), test_from_yaml_loads_real_rules_yml(), test_from_yaml_missing_file()
 
 ## Knowledge Gaps
 - **35 isolated node(s):** `Registry with two overlapping patterns — first-match-wins test.`, `reason_code containing 'merge_conflict' matches the merge.conflict rule.`, `details containing credit balance text matches ESCALATE_FOUNDER rule.`, `Unrecognised error falls through to catch-all ESCALATE_MONITOR (DEV-164).`, `malformed_verdict reason_code routes to DLQ with retry_allowed=True (AC-8).` (+30 more)

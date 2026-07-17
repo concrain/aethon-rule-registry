@@ -50,7 +50,7 @@ elif match.action == RuleAction.DLQ:
 
 ```mermaid
 flowchart TD
-    V[WorkerVerdict\nreason_code + details] --> M[registry.match]
+    V[Verdict\nreason_code + details] --> M[registry.match]
     M --> |pattern loop\nfirst match wins| R{RuleMatch?}
     R -- None --> D[default handling\nno rule matched]
     R -- ESCALATE_FOUNDER --> F[alert founder\nno retry]

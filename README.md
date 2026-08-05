@@ -1,3 +1,9 @@
+---
+module: infra/sidecar/rule-registry
+type: library
+owner: god-node
+---
+
 # aethon-rule-registry
 
 Declarative escalation rule registry for the MANAGER orchestration state machine.

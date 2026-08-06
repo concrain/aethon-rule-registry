@@ -2,6 +2,7 @@
 module: infra/sidecar/rule-registry
 type: library
 owner: god-node
+last-verified: 2026-08-06
 ---
 
 # aethon-rule-registry
@@ -50,6 +51,36 @@ elif match.action == RuleAction.DLQ:
     ...
 ```
 
+### Programmatic construction (no YAML)
+
+```python
+from aethon_rule_registry import Rule, RuleAction, RuleRegistry
+
+rules = [
+    Rule(
+        pattern="merge.conflict",
+        action=RuleAction.ESCALATE_MANAGER,
+        retry_allowed=False,
+        description="Merge conflict — route to MANAGER",
+    ),
+    Rule(
+        pattern="credit.balance",
+        action=RuleAction.ESCALATE_FOUNDER,
+        retry_allowed=False,
+        description="Credit exhausted — alert founder",
+    ),
+]
+registry = RuleRegistry(rules)
+
+result = registry.match(reason_code="merge_conflict")
+assert result is not None
+assert result.action == RuleAction.ESCALATE_MANAGER
+
+# No match returns None
+result = registry.match(reason_code="totally_unrelated")
+assert result is None
+```
+
 ---
 
 ## How does it work?
@@ -78,6 +109,7 @@ its own fallback.
 |-------|-------|--------|
 | `FileNotFoundError` | YAML path does not exist | raised from `from_yaml` |
 | `yaml.YAMLError` | Malformed YAML | raised from `from_yaml` |
+| `ValueError` | Empty, null, or non-dict YAML top level | raised from `from_yaml` |
 | `KeyError` | Rule entry missing required field | raised during parse |
 | `ValueError` | Unknown `action` string | raised by `RuleAction(...)` |
 

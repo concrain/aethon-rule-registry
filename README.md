@@ -2,6 +2,8 @@
 module: infra/sidecar/rule-registry
 type: library
 owner: god-node
+depends: []
+consumers: [infra/sidecar/state-machine, infra/sidecar/chassis]
 last-verified: 2026-08-06
 ---
 
@@ -19,6 +21,17 @@ Non-retryable errors (credit exhausted, schema invalid) loop forever,
 exhausting API quota and burying actionable signals in noise. The registry
 breaks the loop — each error class gets a deliberate action: escalate founder,
 escalate manager, or dead-letter queue.
+
+---
+
+## Install
+
+Add to your `pixi.toml` as a path dependency:
+
+```toml
+[pypi-dependencies]
+aethon-rule-registry = { path = "../rule-registry", editable = true }
+```
 
 ---
 

@@ -147,3 +147,6 @@ its own fallback.
 - Built-in rules: `rules.yml`
 
 <!-- no diagram: trivial internal flow shown above -->
+
+
+Last verified: 2026-08-08

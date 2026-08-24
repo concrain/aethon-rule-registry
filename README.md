@@ -5,7 +5,7 @@ owner: god-node
 depends: []
 consumers: [infra/sidecar/state-machine, infra/sidecar/chassis]
 related: [brain:rule:test-coverage-gates, brain:arch:distributed-patterns]
-last-verified: 2026-08-06
+last-verified: 2026-08-24T06:25:19Z
 ---
 
 # aethon-rule-registry
@@ -150,4 +150,4 @@ its own fallback.
 <!-- no diagram: trivial internal flow shown above -->
 
 
-Last verified: 2026-08-08
+Last verified: 2026-08-24

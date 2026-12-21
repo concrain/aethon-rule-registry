@@ -5,7 +5,7 @@ owner: god-node
 depends: []
 consumers: [infra/sidecar/state-machine, infra/sidecar/chassis]
 related: [rules:rule:test-coverage-gates, knowledge:arch:distributed-patterns]
-last-verified: 2026-12-21T12:02:37Z
+last-verified: 2026-12-21T12:11:15Z
 ---
 
 # aethon-rule-registry

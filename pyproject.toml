@@ -3,6 +3,7 @@ requires = ["hatchling==1.27.0"]
 build-backend = "hatchling.build"
 
 [project]
+license = "MIT"
 name = "aethon-rule-registry"
 version = "0.3.1"
 description = "Declarative escalation rule registry for the MANAGER orchestration state machine."

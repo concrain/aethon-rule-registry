@@ -58,10 +58,10 @@ Or build it in code with `RuleRegistry([Rule(pattern=..., action=..., retry_allo
 ```mermaid
 flowchart TD
     err["reason_code + ' ' + details"] --> loop[rules in declaration order]
-    loop --> m{regex matches?<br/>case-insensitive}
+    loop --> m{"regex matches? (case-insensitive)"}
     m -- no, next rule --> loop
     m -- yes --> hit["RuleMatch(action, retry_allowed, description)"]
-    loop -- none matched --> none[None → caller's default]
+    loop -- none matched --> none["None → caller default"]
 ```
 
 Patterns are compiled once at construction. Order is the priority: put specific rules before broad ones.

@@ -1,165 +1,98 @@
----
-module: infra/sidecar/rule-registry
-type: library
-owner: god-node
-depends: []
-consumers: [infra/sidecar/state-machine, infra/sidecar/chassis]
-related: [rules:rule:test-coverage-gates, knowledge:arch:distributed-patterns]
-last-verified: 2026-12-21T12:11:15Z
----
-
 # aethon-rule-registry
 
-Declarative escalation rule registry for the MANAGER orchestration state machine.
+A stateless, declarative error-to-action registry: a list of regex rules, first match wins, each rule names what to do and whether a retry is allowed. Load it from YAML or build it in code. Zero dependencies beyond PyYAML.
 
----
+![Python 3.13](https://img.shields.io/badge/python-3.13-blue) ![pixi](https://img.shields.io/badge/built%20with-pixi-yellow) ![MIT](https://img.shields.io/badge/license-MIT-green)
 
-## What breaks without this?
+## What this solves
 
-The state machine calls `transition()` with `rule_match=None` on every failure.
-Without a registry, every error is treated identically: unconditional retry.
-Non-retryable errors (credit exhausted, schema invalid) loop forever,
-exhausting API quota and burying actionable signals in noise. The registry
-breaks the loop — each error class gets a deliberate action: escalate founder,
-escalate manager, or dead-letter queue.
-
----
+When a worker fails, "retry" is the wrong answer for half the failures: an exhausted API credit, an invalid schema, a merge conflict. Retrying those loops forever, burns quota, and buries the one error a human needs to see. A rule registry turns the failure text into a deliberate decision — escalate to a person, route to a triage queue, or dead-letter — and keeps that decision in a file instead of in `if` statements scattered across services.
 
 ## Install
 
-This package is part of the aethon sidecar family. Clone it beside the other packages with the one-command bootstrap in the [aethon-chassis README](https://github.com/concrain/aethon-chassis#workspace-layout), then add it to your `pixi.toml` as a path dependency:
-
 ```toml
+# pixi.toml
 [pypi-dependencies]
 aethon-rule-registry = { path = "../rule-registry", editable = true }
 ```
 
-Or take it through the chassis, which re-exports every sidecar from one install:
+Part of the [aethon sidecar family](https://github.com/concrain/aethon-chassis); the chassis README has a one-command bootstrap that clones every package into the expected layout.
 
-```toml
-[pypi-dependencies]
-aethon-chassis = { path = "../chassis", editable = true }
+## Quick start
+
+```yaml
+# rules.yml
+rules:
+  - pattern: "credit.balance|quota exceeded"
+    action: ESCALATE_FOUNDER
+    retry_allowed: false
+    description: Credit exhausted; a person has to act
+  - pattern: "merge.conflict"
+    action: ESCALATE_MANAGER
+    retry_allowed: false
+    description: Needs a human merge
+  - pattern: "schema_invalid"
+    action: DLQ
+    retry_allowed: false
+    description: Bad payload; park it
 ```
 
-Source: https://github.com/concrain/aethon-rule-registry
-
----
-
-## How do I use it?
-
 ```python
-from pathlib import Path
 from aethon_rule_registry import RuleRegistry, RuleAction
 
-# Load from the built-in rules file (or a custom path)
-registry = RuleRegistry.from_yaml(Path("rules.yml"))
+registry = RuleRegistry.from_yaml("rules.yml")
 
-# Match a verdict's reason_code and details
 match = registry.match(reason_code="schema_invalid", details="field 'action' missing")
-
 if match is None:
-    # No rule matched — apply default handling
-    ...
-elif match.action == RuleAction.ESCALATE_FOUNDER:
-    # Notify founder immediately
-    ...
-elif match.action == RuleAction.ESCALATE_MANAGER:
-    # Route to MANAGER queue
-    ...
-elif match.action == RuleAction.ESCALATE_MONITOR:
-    # Route to MONITOR for haiku pre-triage (DEV-164)
-    ...
-elif match.action == RuleAction.DLQ:
-    # Dead-letter the message; retry if match.retry_allowed
-    ...
+    retry()                                   # no rule: your default
+elif match.action is RuleAction.DLQ:
+    dead_letter(retry=match.retry_allowed)
+elif match.action is RuleAction.ESCALATE_FOUNDER:
+    page_someone(match.description)
 ```
 
-### Programmatic construction (no YAML)
+Or build it in code with `RuleRegistry([Rule(pattern=..., action=..., retry_allowed=..., description=...)])`.
 
-```python
-from aethon_rule_registry import Rule, RuleAction, RuleRegistry
-
-rules = [
-    Rule(
-        pattern="merge.conflict",
-        action=RuleAction.ESCALATE_MANAGER,
-        retry_allowed=False,
-        description="Merge conflict — route to MANAGER",
-    ),
-    Rule(
-        pattern="credit.balance",
-        action=RuleAction.ESCALATE_FOUNDER,
-        retry_allowed=False,
-        description="Credit exhausted — alert founder",
-    ),
-]
-registry = RuleRegistry(rules)
-
-result = registry.match(reason_code="merge_conflict")
-assert result is not None
-assert result.action == RuleAction.ESCALATE_MANAGER
-
-# No match returns None
-result = registry.match(reason_code="totally_unrelated")
-assert result is None
-```
-
----
-
-## How does it work?
+## How it works
 
 ```mermaid
 flowchart TD
-    V[Verdict\nreason_code + details] --> M[registry.match]
-    M --> |pattern loop\nfirst match wins| R{RuleMatch?}
-    R -- None --> D[default handling\nno rule matched]
-    R -- ESCALATE_FOUNDER --> F[alert founder\nno retry]
-    R -- ESCALATE_MANAGER --> MGR[route to MANAGER\nretry per rule]
-    R -- ESCALATE_MONITOR --> MON[haiku pre-triage\nDEV-164 catch-all]
-    R -- DLQ --> Q[dead-letter queue\nretry per rule]
+    err["reason_code + ' ' + details"] --> loop[rules in declaration order]
+    loop --> m{regex matches?<br/>case-insensitive}
+    m -- no, next rule --> loop
+    m -- yes --> hit["RuleMatch(action, retry_allowed, description)"]
+    loop -- none matched --> none[None → caller's default]
 ```
 
-Matching is case-insensitive. The concatenation of `reason_code` and `details`
-is searched against each rule's regex pattern in declaration order. The first
-match wins. If no rule matches, `match()` returns `None` and the caller applies
-its own fallback.
+Patterns are compiled once at construction. Order is the priority: put specific rules before broad ones.
 
----
+## API
 
-## Error handling
+| Symbol | Kind | Notes |
+|---|---|---|
+| `RuleRegistry(rules)` | class | `match(reason_code="", details="") -> RuleMatch \| None`; `RuleRegistry.from_yaml(path)` |
+| `Rule` | frozen dataclass | `pattern`, `action`, `retry_allowed`, `description` |
+| `RuleMatch` | frozen dataclass | `action`, `retry_allowed`, `description` of the rule that fired |
+| `RuleAction` | `str` enum | `ESCALATE_FOUNDER`, `ESCALATE_MANAGER`, `ESCALATE_MONITOR`, `DLQ` — three escalation tiers and a dead-letter; map them to whatever your system calls those tiers |
 
-| Error | Cause | Result |
-|-------|-------|--------|
-| `FileNotFoundError` | YAML path does not exist | raised from `from_yaml` |
-| `yaml.YAMLError` | Malformed YAML | raised from `from_yaml` |
-| `ValueError` | Empty, null, or non-dict YAML top level | raised from `from_yaml` |
-| `KeyError` | Rule entry missing required field | raised during parse |
-| `ValueError` | Unknown `action` string | raised by `RuleAction(...)` |
+## Errors
 
----
+| Situation | Raised by `from_yaml` |
+|---|---|
+| file missing | `FileNotFoundError` |
+| malformed YAML | `yaml.YAMLError` |
+| empty or non-mapping top level | `ValueError` |
+| rule missing a field | `KeyError` |
+| unknown `action` | `ValueError` |
 
-## Configuration
+## Development
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `pattern` | `str` (regex) | Case-insensitive pattern matched against `reason_code + " " + details` |
-| `action` | `ESCALATE_FOUNDER \| ESCALATE_MANAGER \| ESCALATE_MONITOR \| DLQ` | Action to take on match |
-| `retry_allowed` | `bool` | Whether the caller may retry after this match |
-| `description` | `str` | Human-readable summary for logs and alerts |
-
----
-
-## References
-
-- Story: DEV-154
-- ARCH epic: ARCH-43-C
-- Schema: `src/aethon_rule_registry/models.py`
-- Built-in rules: `rules.yml`
-
-<!-- no diagram: trivial internal flow shown above -->
-
-
-Last verified: 2026-08-24
+```bash
+pixi install
+pixi run test        # pytest, coverage gate
+pixi run lint        # ruff
+pixi run typecheck   # pyright
+```
 
 ## License
 
